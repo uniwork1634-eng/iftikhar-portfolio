@@ -379,7 +379,6 @@
         </div>
       </div>
 
-      <!-- Career Objective -->
       <div class="card" style="margin-top:20px">
         <h3>Career Objective</h3>
         <p>My goal is to become a skilled backend and concurrent systems developer. I want to design reliable, efficient server-side applications and distributed systems that can handle real-world load. Through continuous learning, hands-on projects, and eventual industry experience, I aim to contribute to building robust software that solves practical problems.</p>
@@ -497,70 +496,80 @@
     <div class="container">
       <h2 class="section-title">Projects</h2>
       <p class="section-sub">Academic projects related to parallel and concurrent programming.</p>
+      
       <div class="projects-grid">
+        <!-- Project 1 -->
         <div class="project-card">
-          <img class="project-img" src="https://placehold.co/600x320/0ea5e9/ffffff?text=Word+Frequency+Analyzer" alt="Screenshot of Multi-threaded Word Frequency Analyzer project showing threaded word count results">
+          <img class="project-img" src="sum.png" alt="Multi-threaded Array Sum Output">
           <div class="project-body">
             <div class="p-tag">Parallel Computing</div>
-            <h3>Multi-threaded Word Frequency Analyzer</h3>
-            <p>A small Python program that splits a text file into chunks and counts word frequencies using multiple threads. I compared the sequential and parallel versions to see the difference in time.</p>
+            <h3>Multi-threaded Array Sum</h3>
+            <p>A C++ program that divides a 100,000-element array into 4 chunks and uses parallel threads to calculate the total sum, significantly reducing execution time.</p>
             <div class="tech">
-              <span>Python</span>
+              <span>C++</span>
               <span>Threading</span>
-              <span>Locks</span>
+              <span>Data Parallelism</span>
             </div>
+            <a href="https://github.com/uniwork1634-eng/PDC-Projects" target="_blank" class="btn btn-outline" style="margin-top: 16px; width: fit-content; padding: 6px 12px; font-size: 0.8rem;">View Source Code</a>
           </div>
         </div>
+
+        <!-- Project 2 -->
         <div class="project-card">
-          <img class="project-img" src="https://placehold.co/600x320/38bdf8/0f172a?text=Client-Server+Chat" alt="Screenshot of Simple Client-Server Chat application demonstrating multi-client concurrent connections">
-          <div class="project-body">
-            <div class="p-tag">Distributed Concepts</div>
-            <h3>Simple Client-Server Chat</h3>
-            <p>Basic chat application where a server can handle more than one client at the same time using threads. Helped me understand sockets and concurrent connections.</p>
-            <div class="tech">
-              <span>Python</span>
-              <span>Sockets</span>
-              <span>Multithreading</span>
-            </div>
-          </div>
-        </div>
-        <div class="project-card">
-          <img class="project-img" src="https://placehold.co/600x320/818cf8/ffffff?text=Matrix+Multiplication" alt="Screenshot of Parallel Matrix Multiplication program showing performance comparison across threads">
+          <img class="project-img" src="matrix.png" alt="Multi-threaded Matrix Multiplication Output">
           <div class="project-body">
             <div class="p-tag">Concurrent Programming</div>
-            <h3>Parallel Matrix Multiplication</h3>
-            <p>Implemented matrix multiplication by dividing the work among threads. Measured execution time with different number of threads to observe the effect of parallelism.</p>
+            <h3>Multi-threaded Matrix Multiplication</h3>
+            <p>A C++ program that multiplies two 3x3 matrices concurrently. Each row of the resulting matrix is computed by a separate thread to optimize performance.</p>
             <div class="tech">
-              <span>Python</span>
-              <span>NumPy</span>
-              <span>Threading</span>
+              <span>C++</span>
+              <span>Threads</span>
+              <span>Concurrency</span>
             </div>
+            <a href="https://github.com/uniwork1634-eng/PDC-Projects" target="_blank" class="btn btn-outline" style="margin-top: 16px; width: fit-content; padding: 6px 12px; font-size: 0.8rem;">View Source Code</a>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="project-card">
+          <img class="project-img" src="chat.png" alt="Concurrent Client-Server Chat Output">
+          <div class="project-body">
+            <div class="p-tag">Distributed Concepts</div>
+            <h3>Concurrent Client-Server Chat</h3>
+            <p>A C++ simulation of a server handling multiple client connections concurrently using threads, demonstrating core distributed system architecture.</p>
+            <div class="tech">
+              <span>C++</span>
+              <span>Threads</span>
+              <span>Client-Server</span>
+            </div>
+            <a href="https://github.com/uniwork1634-eng/PDC-Projects" target="_blank" class="btn btn-outline" style="margin-top: 16px; width: fit-content; padding: 6px 12px; font-size: 0.8rem;">View Source Code</a>
           </div>
         </div>
       </div>
 
       <div class="case-study">
-        <h3>Featured Project Detail – Word Frequency Analyzer</h3>
+        <h3>Featured Project Detail – Multi-threaded Array Sum</h3>
         <div class="case-grid">
           <div>
             <h4>What was the goal?</h4>
-            <p>I wanted to see how multithreading can help when processing a large text file. The idea was simple: divide the file and let different threads count words in parallel.</p>
+            <p>The goal was to understand the practical impact of data parallelism. I wanted to calculate the sum of a massive array (100,000 elements) efficiently using multiple threads in C++.</p>
             <h4 style="margin-top:14px">What I did</h4>
             <ul>
-              <li>First wrote a normal sequential version</li>
-              <li>Then split the file into parts</li>
-              <li>Used threads and a lock for the shared dictionary</li>
-              <li>Compared running time of both versions</li>
+              <li>Allocated an array of 100,000 elements.</li>
+              <li>Divided the array into 4 equal quarters.</li>
+              <li>Used `std::thread` to spawn 4 threads, each summing its quarter.</li>
+              <li>Synchronized the threads using `join()` and aggregated the results.</li>
             </ul>
           </div>
           <div>
             <h4>What I learned</h4>
-            <p>Using locks is necessary when multiple threads update the same data. Too many threads can also slow things down because of overhead. This project helped me understand the practical side of the Parallel & Distributed Computing course.</p>
+            <p>I learned how to effectively use C++ multithreading (`<thread>`) to split workloads. It highlighted how parallel processing can drastically reduce computation time compared to a sequential loop.</p>
             <h4 style="margin-top:14px">Outcome</h4>
-            <p>I got a working program and a clearer idea of when parallelism is useful and when it is not.</p>
+            <p>Successfully computed the sum (`100000`) utilizing all available CPU cores in parallel.</p>
           </div>
         </div>
       </div>
+
     </div>
   </section>
 
@@ -573,7 +582,7 @@
           <h3>Academic Experience</h3>
           <div class="list-item">
             <h4>Parallel & Distributed Computing Course</h4>
-            <p>Currently studying concurrency, multithreading and basic distributed concepts through lectures and practical work.</p>
+            <p>Currently studying concurrency, multithreading and basic distributed concepts through lectures and practical C++ projects.</p>
           </div>
           <div class="list-item">
             <h4>Software Engineering Labs</h4>
@@ -610,7 +619,7 @@
       <div class="profiles">
         <a href="Iftikhar_Ali_Memon_CV.pdf" class="profile-btn" download>📄 Download CV</a>
         <a href="https://www.linkedin.com/in/iftikhar-ali-memon-731564436" target="_blank" rel="noopener" class="profile-btn">LinkedIn</a>
-        <a href="https://github.com/" target="_blank" rel="noopener" class="profile-btn">GitHub</a>
+        <a href="https://github.com/uniwork1634-eng" target="_blank" rel="noopener" class="profile-btn">GitHub Profile</a>
       </div>
     </div>
   </section>
@@ -628,7 +637,7 @@
           </div>
           <div class="list-item">
             <h4>Current focus</h4>
-            <p>Parallel programming concepts, Python scripting, and improving frontend skills.</p>
+            <p>Parallel programming concepts, C++ Multithreading, and improving frontend skills.</p>
           </div>
         </div>
         <div class="list-card">
